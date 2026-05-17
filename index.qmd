@@ -7,11 +7,11 @@ author:  # Información sobre los autores
     affiliation: "Escuela superior de Administración Pública"  # Afiliación de los autores (nombre de la universidad)
     affiliation-url: "https://www.esap.edu.co/"  # URL que lleva a la página web de la universidad
 lang: es  # Idioma del documento, en este caso en español
-title-block-banner: "#94abd1"
+title-block-banner: "#243e69"
 format:
   html:  # Formato de salida en HTML
     page-layout: full  # Configura el diseño de la página para usar el ancho completo
-    fontsize: 12pt  # Tamaño de la fuente del documento (14 puntos)
+    fontsize: 14pt  # Tamaño de la fuente del documento (14 puntos)
     toc: true  # Activa la tabla de contenido
     toc-location: right  # Ubicación de la tabla de contenido (a la derecha)
     number-sections: true  # Activa la numeración de las secciones
@@ -45,8 +45,8 @@ bibliography: references.bib
 ---
 
 ```{=html}
-<div style="position: absolute; top: 10px; right: 10px;">
-  <img src="Logo_esap.png" alt="Logo Esap" style="width: 160px; height: auto;">
+<div style="position: absolute; top: 30px; right: 60px;">
+  <img src="Logo_esap.png" alt="Logo Esap" style="width: 200px; height: auto;">
 </div>
 ```
 
@@ -93,13 +93,16 @@ packages <- c("tidyverse", "kableExtra", "readxl")
 ipak(packages)
 ```
 
-<br>
 
 [@tidyverse; @kableExtra; @readxl]
 
+<br> 
+
 # .Introducción
 
-1.  TABLAS DE FRECUENCIAS (UNA VARIABLE)
+<br>
+
+**1.  TABLAS DE FRECUENCIAS (una variable)**
 
 Una **tabla de frecuencias** es una herramienta que permite organizar y resumir los datos de una sola variable, mostrando cuántas veces aparece cada valor o categoría.
 
@@ -142,6 +145,7 @@ Suma progresiva de frecuencias relativas.
 
 $$H_i = \sum_{j=1}^{i} h_j$$
 
+
 Estructura de la tabla
 
 <br>
@@ -167,9 +171,13 @@ Donde:
 -   $L_i$: límite inferior
 -   $U_i$: límite superior
 
-**Tablas de Contingencia (Dos Variables)**
+<br>
+
+**2. TABLAS DE CONTINGENCIA (Dos Variables)**
 
 Una **tabla de contingencia** analiza la relación entre **dos variables** (por ejemplo: género y nivel educativo).
+
+<br>
 
 Estructura general
 
@@ -180,7 +188,9 @@ Estructura general
 | A1                     | $n11$ | $n12$ | ... | $n1•$ |
 | A2                     | $n21$ | $n22$ | ... | $n2•$ |
 | ...                    | ...   | ...   | ... | ...   |
-| Total                  | $n•1$ | $n•2$ | ... | $n$   |
+| Total                  | $n•1$ | $n•2$ | ... | $n$ |
+
+<br> 
 
 **Tipos de frecuencias en tablas de contingencia**
 
@@ -217,6 +227,7 @@ $$h_{j|i} = \frac{n_{ij}}{n_{i\cdot}}$$
 Condicional por columnas:
 
 $$h_{i|j} = \frac{n_{ij}}{n_{\cdot j}}$$
+<br> 
 
 # .Leer el Dataset
 
@@ -228,11 +239,15 @@ sector <- read_excel("Datos/sector.xlsx")
 
 # .Conocer el Dataset
 
+<br> 
+
 -   Mostrar algunas filas del dataset
 
 ```{r}
 head(sector)
 ```
+
+<br>
 
 -   Numero de variables
 
@@ -240,17 +255,23 @@ head(sector)
 sector %>% names %>% length()
 ```
 
+<br>
+
 -   Nombres de las variables
 
 ```{r}
 names(sector) 
 ```
 
+<br>
+
 -   Estructura de las variables
 
 ```{r}
 glimpse(sector)
 ```
+
+<br>
 
 -   Transformar las variables
 
@@ -268,13 +289,19 @@ sector$PARTICIPACION <- factor(sector$PARTICIPACION,
                          levels = c("Nunca", "Rara vez", "A veces", "Frecuentemente", "Siempre"), ordered = TRUE)
 ```
 
+<br>
+
 -   Nueva estructura de las variables
 
 ```{r}
 glimpse(sector)
 ```
 
+<br>
+
 # .Tablas y Graficas
+
+<br>
 
 ## .Variable Nominal
 
@@ -623,13 +650,15 @@ ggplot(Participacion_counts, aes(x = PARTICIPACION, y = porcentaje, fill = PARTI
 Del total de 200 encuestados, el nivel de participación mostró una tendencia favorable, siendo "Siempre" la categoría más frecuente (24%, fi = 48), seguida de "A veces" (23%, fi = 46), lo que indica que casi la mitad de los participantes mantiene una participación activa o recurrente. Las categorías intermedias "Rara vez" y "Frecuentemente" registraron porcentajes idénticos (18,5% cada una), reflejando una distribución simétrica en los niveles moderados. En contraste, la categoría "Nunca" concentró el menor porcentaje (16%, fi = 32), lo que sugiere que la no participación es minoritaria dentro del grupo estudiado. En conjunto, los datos evidencian una inclinación hacia la participación sostenida, aunque la presencia significativa de respuestas intermedias advierte sobre la necesidad de fortalecer los mecanismos de vinculación y compromiso de los actores involucrados.
 :::
 
+<br>
+
 ## .Variable Discreta
 
 ::: callout-caution
 ## La variable discreta tiene los cuatro tipos de frecuencias
 :::
 
-Distribución de frecuencias de los encuestados según el número de esperiencia en el sector
+**Distribución de frecuencias de los encuestados según el número de esperiencia en el sector**
 
 ::: panel-tabset
 ## Tabla
@@ -730,7 +759,7 @@ ggplot(df, aes(x = x, y = Hi)) +
 La distribución del número de años de experiencia en el sector, muestra una dispersión amplia que oscila entre 0 y 20 años, sin una concentración marcada en un valor único. El valor más frecuente fue 1 año de experiencia (10,5%, fi = 21), seguido de 8 años (8,5%, fi = 17), lo que sugiere que la muestra combina tanto perfiles novatos como de experiencia intermedia. La Función de Distribución Acumulada (FDA) revela que el 53,5% de los encuestados acumula hasta 10 años de experiencia, indicando que algo más de la mitad del grupo se ubica en el rango de experiencia baja a media. En conjunto, la distribución refleja una fuerza laboral heterogénea en términos de trayectoria sectorial, lo cual puede tener implicaciones relevantes para el análisis del desempeño y la toma de decisiones en el contexto estudiado.
 :::
 
-Distribución de frecuencias de los encuestados según el número de hijos
+**Distribución de frecuencias de los encuestados según el número de hijos**
 
 ::: panel-tabset
 ## Tabla
@@ -830,6 +859,8 @@ ggplot(df, aes(x = x, y = Hi)) +
 
 La distribución de frecuencias del número de hijos entre los 200 encuestados revela que la categoría con mayor concentración es la de 4 hijos (fi = 48; hi = 0,240), representando el 24% del total, lo que la posiciona como la moda de la distribución. El diagrama de bastones evidencia una distribución relativamente uniforme entre las categorías, con valores de frecuencia relativa que oscilan entre 0,185 y 0,240, sin presencia de valores extremos marcados. La Función de Distribución Acumulada (FDA) muestra un comportamiento escalonado propio de variables discretas, alcanzando el 57,5% de los casos acumulados en familias con hasta 3 hijos y el 81,5% en las de hasta 4 hijos. En conjunto, los resultados sugieren una tendencia moderada hacia núcleos familiares de tamaño medio, con una distribución equilibrada que no presenta concentraciones atípicas en ningún valor específico.
 :::
+
+<br>
 
 ## .Variable Continua
 
@@ -1058,7 +1089,7 @@ La distribución de frecuencias del salario de los 200 trabajadores encuestados 
 
 <br>
 
-Generación de intervalos LABORAL
+**Generación de intervalos LABORAL**
 
 ::: panel-tabset
 ## Minimo
@@ -1140,7 +1171,7 @@ Xmax
 **Distribución de frecuencias de laboral de los usuarios encuestados**
 
 ::: panel-tabset
-## Tabla 
+## Tabla
 
 ```{r}
 library(dplyr)
@@ -1244,7 +1275,7 @@ ggplot(laboral, aes(x = ls, y = Hi)) +
   theme_minimal()
 ```
 
-## Densidad 
+## Densidad
 
 ```{r}
 # Librerías
@@ -1273,4 +1304,610 @@ polygon(dens, col = rgb(1, 0, 0, 0.5), border = "red")
 ## Interpretacion
 
 La distribución de frecuencias de la variable laboral en los 200 encuestados se concentra principalmente en los intervalos superiores: el 54% de los casos se ubica en el rango (1,54–2,54\] y el 45,5% en (0,54–1,54\], con apenas un caso registrado en el intervalo más bajo, lo que refleja una marcada tendencia hacia valores laborales elevados. El histograma y la curva de densidad revelan un comportamiento bimodal, con dos picos diferenciados en torno a los valores 60 y 70, lo que sugiere la existencia de dos subgrupos con patrones laborales distintos dentro de la muestra. La ojiva presenta un crecimiento prácticamente lineal a lo largo de todo el rango de valores, indicando una acumulación progresiva y relativamente uniforme de frecuencias sin concentraciones abruptas en ningún tramo específico. En conjunto, la distribución evidencia heterogeneidad en la variable laboral, con una mayoría ubicada en los niveles superiores pero con una dispersión interna que apunta a perfiles diferenciados entre los trabajadores encuestados.
+:::
+
+<br>
+
+**Generación de intervalos EDAD**
+
+::: panel-tabset
+## Minimo
+
+```{r}
+Min <- min(sector$EDAD)
+Min
+```
+
+## Maximo
+
+```{r}
+Max <- max(sector$EDAD)
+Max
+```
+
+## Rango
+
+```{r}
+R <- Max-Min
+R
+```
+
+## Intervalos
+
+```{r}
+m <- ceiling(1 + 3.322*log10(nrow(sector)))
+m
+```
+
+## Amplitud
+
+```{r}
+A <- ceiling((R/m) * 1) / 1
+A
+```
+
+## Rango Corregido
+
+```{r}
+RC <- A*m
+RC
+```
+:::
+
+::: callout-caution
+## La amplitud debe tener tanto decimales como lo tienen los datos originales. Si tiene un decimal la fórmula se multiplica y se divide por 10. Si tiene dos decimales la fórmula se multiplica y se divide por 100 y así sucesivamente
+:::
+
+::: panel-tabset
+## Difererencia
+
+```{r}
+D <- RC-R
+D
+```
+
+## Minimo corregido
+
+```{r}
+Xmin <- Min-4
+Xmin
+```
+
+## Maximo corregido
+
+```{r}
+Xmax <- Max+4
+Xmax
+```
+:::
+
+::: callout-important
+## La diferencia se debe dividir en dos números lo más equitativos de tal manera que estos números tengan tantos decimales como los datos originales. Al mínimo se le resta uno de los números y al máximo se le suma el otro
+:::
+
+<br>
+
+**Distribución de frecuencias de la edad de los usuarios encuestados**
+
+::: panel-tabset
+## Tabla
+
+```{r}
+library(dplyr)
+library(kableExtra)
+
+m1 <- (Xmin+(Xmin+A))/2
+
+interv = cut(x = sector$EDAD, breaks = seq(Xmin, Xmax, by = A), include.lowest = TRUE)
+
+tabla <- tibble(Edad = interv) %>% 
+  group_by(Edad) %>% 
+  summarise(fi = n()) %>% 
+  mutate(hi = fi / sum(fi)) %>% 
+  mutate(
+    mi = seq(m1, by = A, length.out = n()) %>% as.character(),
+  Fi = cumsum(fi) %>% as.character(),
+  Hi = cumsum(fi / sum(fi)) %>% as.character()
+  ) %>% 
+  relocate(Edad, mi, fi)
+  
+
+# Agregar la fila total con casillas en blanco
+tabla <- tabla %>% 
+  add_row(Edad = "Total", mi = "", fi = sum(tabla$fi), hi = sum(tabla$hi), Fi = "", Hi = "")
+
+# Generar la tabla con knitr::kable y agregar título
+tabla %>% 
+  knitr::kable(
+    col.names = c("Edad", "mi", "fi", "hi", "Fi", "Hi"), 
+    align = c("l", "r", "r", "r", "r", "r")
+  ) %>% 
+  kableExtra::kable_styling(full_width = FALSE) %>% 
+  kableExtra::add_header_above(c("Distribuciones de frecuencias para la variable Edad" = 6))
+```
+
+## Histograma
+
+```{r}
+# Librerías
+library(ggplot2)
+
+# Dataframe (datos según la tabla completa)
+edad <- data.frame(
+  li = c(44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144),
+  ls = c(48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 148),
+  fi = c(6, 18, 22, 36, 24, 22, 33, 14, 25, 20, 18, 15, 12, 10, 9, 8, 7, 6, 5, 4, 3, 3, 2, 2, 1, 1)
+)
+
+# Histograma
+ggplot(edad) +
+  geom_rect(aes(
+    xmin = li,
+    xmax = ls,
+    ymin = 0,
+    ymax = fi
+  ),
+  fill = "steelblue",
+  color = "black"
+  ) +
+  labs(
+    title = "Histograma de la edad",
+    x = "Edad",
+    y = "Frecuencia"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold")
+  )
+```
+
+## Ojiva
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(tibble)
+
+edad <- tibble(
+  li = c(44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144),
+  ls = c(48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 148),
+  fi = c(6, 18, 22, 36, 24, 22, 33, 14, 25, 20, 18, 15, 12, 10, 9, 8, 7, 6, 5, 4, 3, 3, 2, 2, 1, 1)
+)
+
+# Acumuladas
+edad <- edad %>% 
+  mutate(
+    Fi = cumsum(fi),
+    Hi = Fi / sum(fi)
+  )
+
+# Ojiva
+ggplot(edad, aes(x = ls, y = Hi)) +
+  geom_line(color = "blue", size = 1) +
+  geom_point(color = "red", size = 2) +
+  labs(
+    title = "Ojiva de la edad",
+    x = "Edad (límite superior)",
+    y = "Frecuencia acumulada relativa"
+  ) +
+  scale_y_continuous(labels = scales::percent) +
+  theme_minimal()
+```
+
+## Densidad
+
+```{r}
+# Librerías
+library(dplyr)
+
+edad <- data.frame(
+  mi = seq(46, 146, by = 4),
+  fi = c(6, 18, 22, 36, 24, 22, 33, 14, 25, 20, 18, 15, 12, 10, 9, 8, 7, 6, 5, 4, 3, 3, 2, 2, 1, 1)
+)
+
+# Expandir datos
+edad_expandida <- edad %>%
+  slice(rep(1:n(), fi))
+
+# Densidad
+dens <- density(edad_expandida$mi)
+
+plot(dens,
+     main = "Densidad",
+     xlab = "Edad",
+     ylab = "Densidad",
+     col = "red",
+     lwd = 2)
+
+polygon(dens, col = rgb(1, 0, 0, 0.5), border = "red")
+```
+
+## Interpretacion
+
+La distribución de frecuencias de la variable Edad, con n=200 y 9 intervalos de clase, muestra mayor concentración entre los 21 y 46 años, acumulando aproximadamente el 64% de la muestra. El histograma y la curva de densidad evidencian una distribución asimétrica positiva, con cola extendida hacia edades mayores. La ojiva confirma un crecimiento acumulado acelerado en los rangos medios y progresivamente más lento hacia los valores extremos. En conjunto, los gráficos indican que la población encuestada es predominantemente joven-adulta, con presencia minoritaria pero notable de personas de mayor edad.
+:::
+
+<br>
+
+**Generación de intervalos PROGRAMAS**
+
+::: panel-tabset
+## Minimo
+
+```{r}
+Min <- min(sector$PROGRAMAS)
+Min
+```
+
+## Maximo
+
+```{r}
+Max <- max(sector$PROGRAMAS)
+Max
+```
+
+## Rango
+
+```{r}
+R <- Max-Min
+R
+```
+
+## Intervalos
+
+```{r}
+m <- ceiling(1 + 3.322*log10(nrow(sector)))
+m
+```
+
+## Amplitud
+
+```{r}
+A <- ceiling((R/m) * 1) / 1
+A
+```
+
+## Rango Corregido
+
+```{r}
+RC <- A*m
+RC
+```
+:::
+
+::: callout-caution
+## La amplitud debe tener tanto decimales como lo tienen los datos originales. Si tiene un decimal la fórmula se multiplica y se divide por 10. Si tiene dos decimales la fórmula se multiplica y se divide por 100 y así sucesivamente
+:::
+
+::: panel-tabset
+## Diferencia
+
+```{r}
+D <- RC-R
+D
+```
+
+## Minimo Corregido
+
+```{r}
+Xmin <- Min-4
+Xmin
+```
+
+## Maximo Corregido
+
+```{r}
+Xmax <- Max+4
+Xmax
+```
+:::
+
+::: callout-important
+## La diferencia se debe dividir en dos números lo más equitativos de tal manera que estos números tengan tantos decimales como los datos originales. Al mínimo se le resta uno de los números y al máximo se le suma el otro
+:::
+
+<br>
+
+**Distribución de frecuencias de los programas en los usuarios encuestados**
+
+::: panel-tabset
+## Tabla
+
+```{r}
+library(dplyr)
+library(kableExtra)
+
+m1 <- (Xmin+(Xmin+A))/2
+
+interv = cut(x = sector$PROGRAMAS, breaks = seq(Xmin, Xmax, by = A), include.lowest = TRUE)
+
+tabla <- tibble(Programas = interv) %>% 
+  group_by(Programas) %>% 
+  summarise(fi = n()) %>% 
+  mutate(hi = fi / sum(fi)) %>% 
+  mutate(
+    mi = seq(m1, by = A, length.out = n()) %>% as.character(),
+  Fi = cumsum(fi) %>% as.character(),
+  Hi = cumsum(fi / sum(fi)) %>% as.character()
+  ) %>% 
+  relocate(Programas, mi, fi)
+  
+
+# Agregar la fila total con casillas en blanco
+tabla <- tabla %>% 
+  add_row(Programas = "Total", mi = "", fi = sum(tabla$fi), hi = sum(tabla$hi), Fi = "", Hi = "")
+
+# Generar la tabla con knitr::kable y agregar título
+tabla %>% 
+  knitr::kable(
+    col.names = c("Programas", "mi", "fi", "hi", "Fi", "Hi"), 
+    align = c("l", "r", "r", "r", "r", "r")
+  ) %>% 
+  kableExtra::kable_styling(full_width = FALSE) %>% 
+  kableExtra::add_header_above(c("Distribuciones de frecuencias para la variable Programas" = 6))
+```
+
+## Histograma
+
+```{r}
+# Librerías
+library(ggplot2)
+
+# Dataframe
+programas <- data.frame(
+  li = c(84, 87, 90, 93, 96, 99, 102, 105, 108),
+  ls = c(87, 90, 93, 96, 99, 102, 105, 108, 111),
+  fi = c(27, 21, 27, 28, 28, 20, 25, 13, 11)
+)
+
+# Histograma
+ggplot(programas) +
+  geom_rect(aes(
+    xmin = li,
+    xmax = ls,
+    ymin = 0,
+    ymax = fi
+  ),
+  fill = "steelblue",
+  color = "black"
+  ) +
+  labs(
+    title = "Histograma de programas",
+    x = "Programas",
+    y = "Frecuencia"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold")
+  )
+```
+
+## Ojiva
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(tibble)
+
+programas <- tibble(
+  li = c(84, 87, 90, 93, 96, 99, 102, 105, 108),
+  ls = c(87, 90, 93, 96, 99, 102, 105, 108, 111),
+  fi = c(27, 21, 27, 28, 28, 20, 25, 13, 11)
+)
+
+# Acumuladas
+programas <- programas %>% 
+  mutate(
+    Fi = cumsum(fi),
+    Hi = Fi / sum(fi)
+  )
+
+# Ojiva
+ggplot(programas, aes(x = ls, y = Hi)) +
+  geom_line(color = "blue", size = 1) +
+  geom_point(color = "red", size = 2) +
+  labs(
+    title = "Ojiva de los programas",
+    x = "Programas (límite superior)",
+    y = "Frecuencia acumulada relativa"
+  ) +
+  scale_y_continuous(labels = scales::percent) +
+  theme_minimal()
+```
+
+## Densidad
+
+```{r}
+# Librerías
+library(dplyr)
+
+programas <- data.frame(
+  mi = c(82.5, 85.5, 88.5, 91.5, 94.5, 97.5, 100.5, 103.5, 106.5),
+  fi = c(27, 21, 27, 28, 28, 20, 25, 13, 11)
+)
+
+# Expandir datos
+programas_expandida <- programas %>%
+  slice(rep(1:n(), fi))
+
+# Densidad
+dens <- density(programas_expandida$mi)
+
+plot(dens,
+     main = "Densidad",
+     xlab = "Programas",
+     ylab = "Densidad",
+     col = "red",
+     lwd = 2)
+
+polygon(dens, col = rgb(1, 0, 0, 0.5), border = "red")
+```
+
+## Interpretacion
+
+La variable Programas, presenta una distribución concentrada mayoritariamente en el intervalo (0.1, 1.1\], con el 99.5% de las observaciones agrupadas en dicho rango. El histograma y la curva de densidad revelan una distribución aproximadamente simétrica con leve sesgo negativo, con mayor concentración de valores entre 90 y 100 programas y colas moderadas hacia los extremos. La ojiva muestra un crecimiento acumulado relativamente uniforme y sostenido, lo que indica una dispersión homogénea de los datos a lo largo del rango observado.
+:::
+
+<br>
+
+## .Tablas de contingencia
+
+::: panel-tabset
+## Absolutas
+
+```{r}
+# Cargar las bibliotecas necesarias
+library(dplyr)
+library(readxl)
+library(kableExtra)
+
+
+
+# Crear una tabla de contingencia con DEPORTE y DESEMPEÑO
+table_sector_nivel <- table(sector$NIVEL, sector$NIVEL)
+
+# Convertir la tabla a un data frame para facilitar el manejo de datos
+table_df <- as.data.frame.matrix(table_sector_nivel)
+
+# Calcular los totales de frecuencia absoluta (Total)
+table_df$Total <- rowSums(table_df)  # Totales por fila
+total_fi <- sum(table_df$Total)      # Total general
+
+# Añadir una fila de totales al final de la tabla
+table_df <- rbind(table_df, Total = c(colSums(table_sector_nivel), total_fi))
+
+# Mostrar la tabla con kableExtra, aplicando color solo a la fila de Totales
+table_df %>%
+  kable("html", caption = "Tabla de Frecuencias absolutas de SECTOR vs NIVEL de los encuestados") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive"),
+                full_width = F, position = "center") %>%
+  row_spec(nrow(table_df), bold = T, color = "white", background = "green")  # Resaltar solo la fila de Totales
+```
+
+## Relativas
+
+```{r}
+# Cargar las bibliotecas necesarias
+library(dplyr)
+library(readxl)
+library(kableExtra)
+
+
+# Crear una tabla de contingencia con DEPORTE y DESEMPEÑO
+table_sector_nivel <- table(sector$NIVEL, sector$NIVEL)
+
+# Convertir la tabla a un data frame para facilitar el manejo de datos
+table_df <- as.data.frame.matrix(table_sector_nivel)
+
+# Calcular el total general para las frecuencias relativas
+total_fi <- sum(table_df)  # Total general para todas las celdas
+
+# Calcular las frecuencias relativas
+table_df <- table_df / total_fi  # Dividir cada valor por el total general para obtener la frecuencia relativa
+
+# Calcular los totales de frecuencia relativa por fila y columna
+table_df$Total <- rowSums(table_df)  # Totales por fila (frecuencias relativas)
+total_column <- colSums(table_df)  # Totales por columna (frecuencias relativas)
+
+# Añadir una fila de totales al final de la tabla
+table_df <- rbind(table_df, Total = total_column)
+
+# Mostrar la tabla con kableExtra, aplicando color solo a la fila de Totales
+table_df %>%
+  kable("html", caption = "Tabla de Frecuencias Relativas de SECTOR vs NIVEL de los encuestados") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive"),
+                full_width = F, position = "center") %>%
+  row_spec(nrow(table_df), bold = T, color = "white", background = "green")  # Resaltar solo la fila de Totales
+```
+
+## Conjuntas
+
+```{r}
+# Cargar las librerías necesarias
+library(ggplot2)
+library(dplyr)
+library(readxl)
+
+# Calcular los porcentajes de cada categoría de DESEMPEÑO dentro de cada NIVEL
+data_porcentaje <- sector %>%
+  count(SECTOR, NIVEL) %>%
+  group_by(SECTOR) %>%
+  mutate(porcentaje = n / sum(n) * 100)
+
+# Crear el diagrama de barras conjuntas con porcentajes
+ggplot(data_porcentaje, aes(x = SECTOR, y = porcentaje, fill = NIVEL)) +
+  geom_bar(stat = "identity", position = "dodge") +  # Usar "stack" si deseas barras apiladas
+  labs(title = "Distribución porcentual del desempeño por el nivel de SECTOR",
+       x = "Nivel de SECTOR",
+       y = "Porcentaje",
+       fill = "Nivel") +
+  theme_minimal() +
+  geom_text(aes(label = sprintf("%.1f%%", porcentaje)), 
+            position = position_dodge(0.9), 
+            vjust = -0.5, 
+            size = 3)
+```
+
+## Aplicadas 1
+
+```{r}
+# Cargar las librerías necesarias
+library(ggplot2)
+library(dplyr)
+library(readxl)
+
+
+# Calcular los porcentajes de cada categoría de DESEMPEÑO dentro de cada NIVEL DE ESCOLARIDAD
+data_porcentaje <- sector %>%
+  count(SECTOR, NIVEL) %>%
+  group_by(SECTOR) %>%
+  mutate(porcentaje = n / sum(n) * 100)
+
+# Crear el diagrama de barras apiladas con porcentajes
+ggplot(data_porcentaje, aes(x = SECTOR, y = porcentaje, fill = NIVEL)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(title = "Distribución porcentual del nivel por el nivel de sector",
+       x = "Nivel de sector",
+       y = "Porcentaje",
+       fill = "Nivel") +
+  theme_minimal() +
+  geom_text(aes(label = sprintf("%.1f%%", porcentaje)), 
+            position = position_stack(vjust = 0.5), 
+            color = "white",
+            size = 3)
+```
+
+## Aplicadas 2
+
+```{r}
+# Cargar las librerías necesarias
+library(ggplot2)
+library(dplyr)
+library(readxl)
+
+
+# Calcular los porcentajes de cada categoría de NIVEL dentro de cada NIVEL DE SECTOR
+data_porcentaje <- sector %>%
+  count(SECTOR, NIVEL) %>%
+  group_by(SECTOR) %>%
+  mutate(porcentaje = n / sum(n) * 100)
+
+# Crear el diagrama de barras apiladas en forma horizontal con porcentajes
+ggplot(data_porcentaje, aes(x = SECTOR, y = porcentaje, fill = NIVEL)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(title = "Distribución porcentual del Nivel por Nivel de Sector",
+       x = "Nivel de Sector",
+       y = "Porcentaje",
+       fill = "Nivel") +
+  theme_minimal() +
+  geom_text(aes(label = sprintf("%.1f%%", porcentaje)), 
+            position = position_stack(vjust = 0.5), 
+            color = "white",
+            size = 3) +
+  coord_flip()
+```
+
+## Interpretacion
+
+Las tablas de contingencia de frecuencias absolutas y relativas revelan una correspondencia perfectamente diagonal entre las variables Sector y Nivel, indicando que cada categoría de nivel (Baja, Media, Alta) se asocia exclusivamente con su sector correspondiente, sin traslape entre grupos. Los gráficos de barras conjuntas muestran que el sector Educación presenta la mayor proporción de nivel Alto (40.9%), mientras que Transporte concentra el mayor porcentaje de nivel Bajo (44.4%), y el sector Administrativo registra la participación más alta en nivel Medio (41.2%). En conjunto, los resultados sugieren una distribución heterogénea del desempeño según el sector, con patrones diferenciados que podrían reflejar condiciones estructurales distintas en cada ámbito de la muestra analizada.
 :::
